@@ -14,7 +14,6 @@ Game-Home-HaH - это консольное приложение для упра
 - Анализ прогресса пользователей
 
 ### 1.3 UML-диаграммы
-
 #### Диаграмма классов
 ```mermaid
 classDiagram
@@ -166,7 +165,63 @@ CREATE TABLE Account (
     email VARCHAR(100) UNIQUE NOT NULL
 );
 
--- ... (остальные таблицы из предыдущего ответа)
+CREATE TABLE "User" (
+    id SERIAL PRIMARY KEY,
+    account_id INT UNIQUE NOT NULL,
+    password VARCHAR(100) NOT NULL,
+    FOREIGN KEY (account_id) REFERENCES Account(id)
+);
+
+CREATE TABLE EpicAccount (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    user_id INT UNIQUE NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES "User"(id)
+);
+
+CREATE TABLE Game (
+    id SERIAL PRIMARY KEY,
+    title VARCHAR(100) NOT NULL,
+    genre VARCHAR(50),
+    platformid INT NOT NULL,
+    FOREIGN KEY (platformid) REFERENCES Platform(id)
+);
+
+CREATE TABLE GameSession (
+    id SERIAL PRIMARY KEY,
+    userid INT NOT NULL,
+    gameid INT NOT NULL,
+    StartTime TIMESTAMP NOT NULL,
+    durationMinutes INT NOT NULL,
+    FOREIGN KEY (userid) REFERENCES "User"(id),
+    FOREIGN KEY (gameid) REFERENCES Game(id)
+);
+
+CREATE TABLE Achievement (
+    id SERIAL PRIMARY KEY,
+    gameid INT NOT NULL,
+    name VARCHAR(100) NOT NULL,
+    description TEXT,
+    FOREIGN KEY (gameid) REFERENCES Game(id)
+);
+
+CREATE TABLE UserAchievement (
+    userid INT NOT NULL,
+    achievementid INT NOT NULL,
+    unlockedAt TIMESTAMP NOT NULL,
+    PRIMARY KEY (userid, achievementid),
+    FOREIGN KEY (userid) REFERENCES "User"(id),
+    FOREIGN KEY (achievementid) REFERENCES Achievement(id)
+);
+
+CREATE TABLE FriendLink (
+    Userid INT NOT NULL,
+    friendid INT NOT NULL,
+    PRIMARY KEY (Userid, friendid),
+    FOREIGN KEY (Userid) REFERENCES "User"(id),
+    FOREIGN KEY (friendid) REFERENCES "User"(id)
+);
 ```
 
 ### 3.2 Структура программы
@@ -174,19 +229,28 @@ CREATE TABLE Account (
 #### Архитектура
 ```
 Game-Home-HaH/
-├── Models/
-│   ├── User.cs
-│   ├── Game.cs
-│   ├── GameSession.cs
-│   └── Achievement.cs
-├── Repositories/
-│   ├── IUserRepository.cs
-│   ├── UserRepository.cs
-│   └── GameRepository.cs
-├── Services/
-│   ├── UserService.cs
-│   └── GameService.cs
-└── Program.cs
+├── stage 3/
+│   └── ConsoleApp1/
+│       ├── Models/
+│       │   ├── User.cs
+│       │   ├── Game.cs
+│       │   └── GameSession.cs
+│       ├── Services/
+│       │   ├── UserService.cs
+│       │   ├── GameService.cs
+│       │   └── GameSessionService.cs
+│       └── Repositories/
+│           ├── UserRepository.cs
+│           ├── GameRepository.cs
+│           └── GameSessionRepository.cs
+├── stage 4/
+│   ├── Models/
+│   ├── Repositories/
+│   └── Utils/
+└── stage 5/
+    ├── Services/
+    ├── Validators/
+    └── Exceptions/
 ```
 
 #### Соответствие принципам ООП
@@ -307,4 +371,25 @@ public class UserService
     }
 }
 ```
+
+## 4. Последние изменения и улучшения
+
+### 4.1 Этап 3
+- Разделение на слои (Models, Services, Repositories)
+- Удаление прямого взаимодействия с БД из Program.cs
+- Добавление новых пунктов меню
+- Улучшение обработки ошибок
+
+### 4.2 Этап 4
+- Внедрение Dependency Injection
+- Использование Entity Framework Core (добавлен контекст БД в Utils)
+- Создание моделей, репозиториев и вспомогательных классов для работы с данными
+- Асинхронные операции
+- Расширенная функциональность: управление пользователями, игровыми сессиями, друзьями
+
+### 4.3 Этап 5
+- Валидация данных (FluentValidation)
+- Расширенная обработка ошибок (пользовательские исключения)
+- Улучшенное управление пользователями (добавлены методы обновления, удаления, получения сессий и друзей)
+- Полная реализация сервисов для работы с бизнес-логикой
 
