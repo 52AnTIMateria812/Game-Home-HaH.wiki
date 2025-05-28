@@ -56,13 +56,12 @@ classDiagram
     }
     
     User "1" -- "many" GameSession
-    User "many" -- "many" User : Друзья
     Game "1" -- "many" GameSession
     Game "1" -- "many" Achievement
     User "many" -- "many" Achievement : Разблокировано
 
-    User -- FriendLink : Состоит в списке
-    User -- FriendLink : Является другом
+    User "1" -- "many" FriendLink : Пользователь
+    User "1" -- "many" FriendLink : Друг
 ```
 
 #### Диаграмма последовательности (регистрация пользователя)
