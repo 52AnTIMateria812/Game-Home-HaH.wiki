@@ -49,12 +49,20 @@ classDiagram
         +string Name
         +string Description
     }
+
+    class FriendLink {
+        +int UserId
+        +int FriendId
+    }
     
     User "1" -- "many" GameSession
-    User "many" -- "many" User : Friends
-    User "many" -- "many" Achievement
+    User "many" -- "many" User : Друзья
     Game "1" -- "many" GameSession
     Game "1" -- "many" Achievement
+    User "many" -- "many" Achievement : Разблокировано
+
+    User -- FriendLink : Состоит в списке
+    User -- FriendLink : Является другом
 ```
 
 #### Диаграмма последовательности (регистрация пользователя)
