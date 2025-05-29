@@ -238,18 +238,7 @@ CREATE TABLE FriendLink (
 Game-Home-HaH/
 ├── stage 3/
 │   └── ConsoleApp1/
-│       ├── Models/
-│       │   ├── User.cs
-│       │   ├── Game.cs
-│       │   └── GameSession.cs
-│       ├── Services/
-│       │   ├── UserService.cs
-│       │   ├── GameService.cs
-│       │   └── GameSessionService.cs
-│       └── Repositories/
-│           ├── UserRepository.cs
-│           ├── GameRepository.cs
-│           └── GameSessionRepository.cs
+│       ├── Program.cs
 ├── stage 4/
 │   ├── Models/
 │   ├── Repositories/
